@@ -496,6 +496,8 @@ func getNeutronAPIControllerSuite(ml2MechanismDrivers []string) func() {
 				// own default worker count.
 				Expect(conf).Should(
 					ContainSubstring("api_workers = 0"))
+				Expect(conf).Should(
+					ContainSubstring("api_skip_container_pid_check = True"))
 				// Only check for an actual "rpc_workers =" assignment line;
 				// the WSGI branch of the template also has an explanatory
 				// comment mentioning "rpc_workers" in prose.
@@ -1563,6 +1565,8 @@ func getNeutronAPIControllerSuite(ml2MechanismDrivers []string) func() {
 				// own default worker count.
 				Expect(conf).Should(
 					ContainSubstring("api_workers = 0"))
+				Expect(conf).Should(
+					ContainSubstring("api_skip_container_pid_check = True"))
 				// Only check for an actual "rpc_workers =" assignment line;
 				// the WSGI branch of the template also has an explanatory
 				// comment mentioning "rpc_workers" in prose.
