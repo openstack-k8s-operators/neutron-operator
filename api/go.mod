@@ -3,9 +3,9 @@ module github.com/openstack-k8s-operators/neutron-operator/api
 go 1.26.10
 
 require (
-	github.com/openstack-k8s-operators/infra-operator/apis v0.6.1-0.20261203151454-17902496ab99
-	github.com/openstack-k8s-operators/lib-common/modules/common v0.6.1-0.20261203114703-7b12a9a8e5bf
-	github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261203114703-7b12a9a8e5bf
+	github.com/openstack-k8s-operators/infra-operator/apis v0.6.1-0.20261211134856-d33697753c5c
+	github.com/openstack-k8s-operators/lib-common/modules/common v0.6.1-0.20261210075741-fca0758a014d
+	github.com/openstack-k8s-operators/lib-common/modules/storage v0.6.1-0.20261210075741-fca0758a014d
 	k8s.io/api v0.33.13
 	k8s.io/apimachinery v0.33.13
 	sigs.k8s.io/controller-runtime v0.21.0
