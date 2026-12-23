@@ -193,6 +193,8 @@
               NetworkMultipleGWTest
               # DVR enabled while port forwarding is Centralized
               neutron_tempest_plugin.scenario.test_port_forwardings.PortForwardingTestJSON
+              # dvr skip not honoured in test https://bugs.launchpad.net/neutron/+bug/2193664
+              test_fip_and_port_forwarding_same_external_network
 
 - job:
     name: neutron-s2i-test-non-dvr-no-tls
@@ -256,3 +258,27 @@
                         replicas: 3
             target:
               kind: OpenStackControlPlane
+      cifmw_test_operator_tempest_workflow:
+        - stepName: multi-thread-testing
+          tempestRun:
+            concurrency: 4
+            includeList: |
+              ^neutron_tempest_plugin.scenario
+              ^neutron_tempest_plugin.fwaas
+              ^neutron_tempest_plugin.tap_as_a_service
+            excludeList: |
+              test_multicast.*ext*
+              test_multicast.*restart
+              # Limit job runtime
+              NetworkSecGroupTest
+              ^neutron_.*plugin..*scenario.test_.*macvtap
+              # remove when bug OSPRH-11751 resolved
+              vlan_transparent_allowed_address_pairs
+              vlan_transparent_port_sec_disabled
+              vlan_transparent_packet_length_greater_mtu
+              # 'taas' designation indicates ML2/OVS backend, which is not supported in rhoso
+              ^neutron_tempest_plugin.tap_as_a_service.*(taas)
+              # Needs docker setup
+              NetworkMultipleGWTest
+              # DVR enabled while port forwarding is Centralized
+              neutron_tempest_plugin.scenario.test_port_forwardings.PortForwardingTestJSON
