@@ -20,12 +20,9 @@ package v1beta1
 import (
 	"context"
 	"errors"
-	"fmt"
 
-	"k8s.io/apimachinery/pkg/runtime"
 	ctrl "sigs.k8s.io/controller-runtime"
 	logf "sigs.k8s.io/controller-runtime/pkg/log"
-	"sigs.k8s.io/controller-runtime/pkg/webhook"
 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
 
 	neutronv1beta1 "github.com/openstack-k8s-operators/neutron-operator/api/v1beta1"
@@ -44,7 +41,7 @@ var neutronapilog = logf.Log.WithName("neutronapi-resource")
 
 // SetupNeutronAPIWebhookWithManager registers the webhook for NeutronAPI in the manager.
 func SetupNeutronAPIWebhookWithManager(mgr ctrl.Manager) error {
-	return ctrl.NewWebhookManagedBy(mgr).For(&neutronv1beta1.NeutronAPI{}).
+	return ctrl.NewWebhookManagedBy(mgr, &neutronv1beta1.NeutronAPI{}).
 		WithValidator(&NeutronAPICustomValidator{}).
 		WithDefaulter(&NeutronAPICustomDefaulter{}).
 		Complete()
@@ -61,15 +58,10 @@ type NeutronAPICustomDefaulter struct {
 	// TODO(user): Add more fields as needed for defaulting
 }
 
-var _ webhook.CustomDefaulter = &NeutronAPICustomDefaulter{}
+var _ admission.Defaulter[*neutronv1beta1.NeutronAPI] = &NeutronAPICustomDefaulter{}
 
 // Default implements webhook.CustomDefaulter so a webhook will be registered for the Kind NeutronAPI.
-func (d *NeutronAPICustomDefaulter) Default(_ context.Context, obj runtime.Object) error {
-	neutronapi, ok := obj.(*neutronv1beta1.NeutronAPI)
-
-	if !ok {
-		return fmt.Errorf("%w: expected an NeutronAPI object but got %T", ErrInvalidObject, obj)
-	}
+func (d *NeutronAPICustomDefaulter) Default(_ context.Context, neutronapi *neutronv1beta1.NeutronAPI) error {
 	neutronapilog.Info("Defaulting for NeutronAPI", "name", neutronapi.GetName())
 
 	neutronapi.Default()
@@ -88,36 +80,24 @@ type NeutronAPICustomValidator struct {
 	// TODO(user): Add more fields as needed for validation
 }
 
-var _ webhook.CustomValidator = &NeutronAPICustomValidator{}
+var _ admission.Validator[*neutronv1beta1.NeutronAPI] = &NeutronAPICustomValidator{}
 
 // ValidateCreate implements webhook.CustomValidator so a webhook will be registered for the type NeutronAPI.
-func (v *NeutronAPICustomValidator) ValidateCreate(_ context.Context, obj runtime.Object) (admission.Warnings, error) {
-	neutronapi, ok := obj.(*neutronv1beta1.NeutronAPI)
-	if !ok {
-		return nil, fmt.Errorf("%w: expected a NeutronAPI object but got %T", ErrInvalidObject, obj)
-	}
+func (v *NeutronAPICustomValidator) ValidateCreate(_ context.Context, neutronapi *neutronv1beta1.NeutronAPI) (admission.Warnings, error) {
 	neutronapilog.Info("Validation for NeutronAPI upon creation", "name", neutronapi.GetName())
 
 	return neutronapi.ValidateCreate()
 }
 
 // ValidateUpdate implements webhook.CustomValidator so a webhook will be registered for the type NeutronAPI.
-func (v *NeutronAPICustomValidator) ValidateUpdate(_ context.Context, oldObj, newObj runtime.Object) (admission.Warnings, error) {
-	neutronapi, ok := newObj.(*neutronv1beta1.NeutronAPI)
-	if !ok {
-		return nil, fmt.Errorf("%w: expected a NeutronAPI object for the newObj but got %T", ErrInvalidObject, newObj)
-	}
+func (v *NeutronAPICustomValidator) ValidateUpdate(_ context.Context, oldObj, neutronapi *neutronv1beta1.NeutronAPI) (admission.Warnings, error) {
 	neutronapilog.Info("Validation for NeutronAPI upon update", "name", neutronapi.GetName())
 
 	return neutronapi.ValidateUpdate(oldObj)
 }
 
 // ValidateDelete implements webhook.CustomValidator so a webhook will be registered for the type NeutronAPI.
-func (v *NeutronAPICustomValidator) ValidateDelete(_ context.Context, obj runtime.Object) (admission.Warnings, error) {
-	neutronapi, ok := obj.(*neutronv1beta1.NeutronAPI)
-	if !ok {
-		return nil, fmt.Errorf("%w: expected a NeutronAPI object but got %T", ErrInvalidObject, obj)
-	}
+func (v *NeutronAPICustomValidator) ValidateDelete(_ context.Context, neutronapi *neutronv1beta1.NeutronAPI) (admission.Warnings, error) {
 	neutronapilog.Info("Validation for NeutronAPI upon deletion", "name", neutronapi.GetName())
 
 	return neutronapi.ValidateDelete()
