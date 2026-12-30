@@ -1,4 +1,12 @@
 ---
+# Pragma is required in order to run these jobs against opendev master branch
+# Need to be removed when we cut FR branch from main
+- pragma:
+    implied-branch-matchers: True
+    implied-branches:
+      - master
+      - main
+
 # project template to be used locally for operator testing
 - project-template:
     name: neutron-operator-s2i-testing
@@ -16,7 +24,22 @@
         - neutron-s2i-test-dvr-tls: &s2i_overrides
             dependencies:
               - neutron-s2i-content-provider
+        - neutron-s2i-test-dvr-tls-whitebox: *s2i_overrides
         - neutron-s2i-test-non-dvr-no-tls: *s2i_overrides
+
+# project template to be used in whitebox neutron tempest plugin repository
+- project-template:
+    name: neutron-operator-s2i-whitebox-jobs
+    check: &pipeline
+      jobs:
+        - neutron-s2i-content-provider:
+            override-checkout: main
+            vars:
+              cifmw_install_yamls_sdk_version: v1.41.1
+        - neutron-s2i-test-dvr-tls-whitebox:
+            << : *s2i_overrides
+            override-checkout: main
+    openstack-check: *pipeline
 
 # project template to be used in the s2i repository
 - project-template:
