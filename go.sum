@@ -128,8 +128,8 @@ github.com/openstack-k8s-operators/lib-common/modules/test v0.6.1-0.202612181422
 github.com/openstack-k8s-operators/lib-common/modules/test v0.6.1-0.20261218142211-5578b846c5aa/go.mod h1:R6wqqq8In8EAPCuaVOVmUx5ggamMA9YTgu3gmJ3moeQ=
 github.com/openstack-k8s-operators/mariadb-operator/api v0.6.1-0.20261221134809-db1260be1063 h1:/PP+FIYn8WwNcOVXS1tqUOZhi4iYlp0hosLrt7lgCQM=
 github.com/openstack-k8s-operators/mariadb-operator/api v0.6.1-0.20261221134809-db1260be1063/go.mod h1:OyQqBF1Fy39kyIhdtSdDOss/DRbaeqd70kW/URG4Ico=
-github.com/openstack-k8s-operators/ovn-operator/api v0.6.1-0.20261221134809-621634b56b51 h1:zGl1t7I1kT4EuSesQX8RM3mNVXUW+yS4SxqxbqkzOCA=
-github.com/openstack-k8s-operators/ovn-operator/api v0.6.1-0.20261221134809-621634b56b51/go.mod h1:lwCdjDEbCl7GiapZ0zEgy+aEOCrP7gEYaetED5JptUI=
+github.com/openstack-k8s-operators/ovn-operator/api v0.6.1-0.20261228054654-451a8c6f682b h1:qd6+2G1tqYDl06zmvwUG0WIhGJfYrXhqPfgGqY0GSBQ=
+github.com/openstack-k8s-operators/ovn-operator/api v0.6.1-0.20261228054654-451a8c6f682b/go.mod h1:cYR29Pmb47Pdy0+Vy9v5MiKpgd8FeUdGP+VqHJocR6U=
 github.com/pkg/errors v0.9.1 h1:FEBLx1zS214owpjy7qsBeixbURkuhQAwrK5UwLGTwt4=
 github.com/pkg/errors v0.9.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
 github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=

@@ -15,7 +15,7 @@ require (
 	github.com/openstack-k8s-operators/lib-common/modules/test v0.6.1-0.20261218142211-5578b846c5aa
 	github.com/openstack-k8s-operators/mariadb-operator/api v0.6.1-0.20261221134809-db1260be1063
 	github.com/openstack-k8s-operators/neutron-operator/api v0.0.0-00010101000000-000000000000
-	github.com/openstack-k8s-operators/ovn-operator/api v0.6.1-0.20261221134809-621634b56b51
+	github.com/openstack-k8s-operators/ovn-operator/api v0.6.1-0.20261228054654-451a8c6f682b
 	go.uber.org/zap v1.28.0
 	gopkg.in/ini.v1 v1.67.3
 	k8s.io/api v0.33.13
